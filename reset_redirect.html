@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Processing Password Reset...</title>
+    <meta charset="utf-8" />
+    <script>
+        // 1. Set your FlutterFlow App's base URL
+        const FLUTTERFLOW_BASE_URL = 'https://brokerbridge-ohueto.flutterflow.app/reset-password';
+
+        // 2. Capture all query params from the URL
+        const params = new URLSearchParams(window.location.search);
+
+        // 3. Only redirect if this is a Supabase recovery link
+        if (params.get('type') === 'recovery' && params.get('access_token')) {
+            // Build the redirect URL for FF, including required tokens
+            let redirectUrl = FLUTTERFLOW_BASE_URL +
+                '?type=recovery' +
+                '&access_token=' + encodeURIComponent(params.get('access_token')) +
+                '&refresh_token=' + encodeURIComponent(params.get('refresh_token') || '') +
+                '&token_type=' + encodeURIComponent(params.get('token_type') || 'bearer');
+            
+            // Optional: Forward other params if needed
+            // redirectUrl += '&any_other_param=' + encodeURIComponent(params.get('any_other_param'));
+
+            window.location.replace(redirectUrl);
+        } else {
+            // Not a password reset: send to your app's home page
+            window.location.replace('https://brokerbridge-ohueto.flutterflow.app');
+        }
+    </script>
+</head>
+<body>
+    <p>Redirecting to reset page... If nothing happens, please close and reopen the link, or contact support.</p>
+</body>
+</html>
